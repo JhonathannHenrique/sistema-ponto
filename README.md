@@ -1,173 +1,86 @@
-# 🚀 Sistema de Ponto Inteligente
-Sistema completo de gestão de ponto eletrônico com captura de geolocalização GPS, dados técnicos do dispositivo, e painéis diferenciados para colaboradores e administradores. Desenvolvido com React e Tailwind CSS, oferece uma experiência moderna e intuitiva.
+# Sistema de Ponto
 
-### ✨ Principais Funcionalidades
+Protótipo de ponto eletrônico em React que registra a batida com localização GPS e dados técnicos do aparelho, com painel separado para colaborador e administrador.
 
-#### 👤 Painel do Colaborador
-- **Registro de Ponto com GPS**: Captura automática de localização com precisão
-- **Cooldown de 60s**: Prevenção de registros duplicados
-- **Relógio em Tempo Real**: Interface minimalista com hora atualizada
-- **Justificativas**: Envio de justificativas para atrasos/faltas com data/hora
-- **Anexos**: Upload de atestados e documentos (max 500KB)
-- **Histórico Pessoal**: Visualização de todos os registros próprios
-- **Notificações Toast**: Feedback visual para todas as ações
+## Sobre o projeto
 
-#### 🔐 Painel Administrativo
-- **Dashboard com KPIs**: Cards com métricas em tempo real
-  - Total de registros
-  - Registros com GPS validado
-  - Registros manuais
-  - Registros editados
-- **Tabela Completa**: Visualização de todos os registros com filtros
-- **Busca Avançada**: Pesquisa por nome ou usuário
-- **Raio-X Detalhado**: Modal com informações técnicas completas:
-  - Geolocalização (lat/long, precisão, velocidade)
-  - Dados de rede (IP, ISP, cidade/estado)
-  - Informações do dispositivo (marca, modelo, SO)
-  - Status da bateria
-  - Resolução de tela
-  - User Agent completo
-- **Edição de Registros**: Sistema de auditoria com histórico
-- **Relatórios PDF**: Geração de relatórios para impressão
-- **Links Diretos**: Abertura no Google Maps com um clique
+A proposta é registrar o ponto pelo navegador e guardar, junto com o horário, evidências de onde e de que aparelho a batida foi feita. O colaborador bate o ponto, envia justificativas e anexa atestados; o administrador vê todos os registros, confere os detalhes de cada um, corrige horários com motivo registrado e imprime um relatório.
 
-## 🛠️ Tecnologias Utilizadas
+É um projeto de demonstração que roda só no navegador: não há back-end, os usuários de teste estão definidos no código e os registros ficam no `localStorage`.
 
-- **React 18** - Biblioteca principal
-- **Vite** - Build tool e dev server
-- **Tailwind CSS** - Framework CSS utilitário
-- **Lucide React** - Biblioteca de ícones
-- **Geolocation API** - Captura de GPS
-- **Battery API** - Status da bateria
-- **LocalStorage** - Persistência de dados local
-
-## 📦 Instalação
-
-### Pré-requisitos
-- Node.js 16+ 
-- npm ou yarn
-
-### Passo a Passo
-
-```bash
-# Clone o repositório
-git clone https://github.com/seu-usuario/sistema-ponto-inteligente.git
-
-# Entre no diretório
-cd sistema-ponto-inteligente
-
-# Instale as dependências
-npm install
-
-# Execute em modo de desenvolvimento
-npm run dev
-
-# Build para produção
-npm run build
-```
-
-O projeto estará disponível em `http://localhost:5173`
-
-## 🔑 Credenciais de Acesso
-
-### Administrador
-- **Usuário:** `admin`
-- **Senha:** `admin123`
+## Funcionalidades
 
 ### Colaborador
-- **Usuário:** `jhonathan`
-- **Senha:** `jhonathan123`
 
-## 🎯 Como Usar
+- Relógio em tempo real e botão de registro de ponto.
+- Captura de latitude, longitude, precisão e velocidade pela Geolocation API.
+- Coleta de dados técnicos: user agent, plataforma, idioma, tipo de dispositivo, resolução da tela, toque, memória e núcleos de CPU (quando o navegador informa), bateria (Battery API) e IP, provedor, cidade e estado (consulta ao ipapi.co).
+- Intervalo de 60 segundos entre registros para evitar batidas duplicadas.
+- Justificativa de ponto com data, hora e motivo (registro manual, fica como pendente).
+- Envio de atestado ou documento (imagem ou PDF, até 500 KB, salvo em base64).
+- Histórico pessoal com detalhes de cada registro e link para o Google Maps.
+- Notificações visuais (toast) para cada ação.
 
-### Registrar Ponto (Colaborador)
-1. Faça login com suas credenciais
-2. Aguarde o GPS ser ativado
-3. Clique no botão central roxo (ícone de impressão digital)
-4. Aguarde 60 segundos antes do próximo registro
+### Administrador
 
-### Justificar Ausência
-1. Clique no ícone de alerta (laranja) no canto inferior esquerdo
-2. Preencha data, hora e motivo
-3. Envie a justificativa
+- Indicadores: total de registros, registros com GPS, registros manuais e registros editados.
+- Tabela com todos os registros e busca por nome ou usuário.
+- Detalhe completo de cada registro: localização, rede, dispositivo, bateria e tela, com opção de ver os dados brutos.
+- Visualização dos anexos enviados.
+- Edição do horário de um registro com motivo obrigatório; o registro fica marcado como editado e guarda o horário original, quem editou e quando.
+- Relatório em uma página pronta para impressão ou para salvar em PDF.
+- Abertura da localização no Google Maps.
 
-### Anexar Documento
-1. Clique em "Enviar Atestado/Documento" (rodapé)
-2. Adicione descrição e selecione o arquivo
-3. Envie (máx 500KB)
+## Tecnologias
 
-### Visualizar Registros (Admin)
-1. Acesse com credenciais de admin
-2. Use a busca para filtrar colaboradores
-3. Clique em "Ver Detalhes" para raio-x completo
-4. Clique em "Ver no Mapa" para abrir localização
+- React 19
+- Vite (rolldown-vite)
+- Tailwind CSS (carregado via CDN no `index.html`)
+- lucide-react (ícones)
+- APIs do navegador: Geolocation, Battery Status, FileReader e localStorage
+- ipapi.co (dados de IP e rede)
 
-## 📊 Estrutura de Dados
+## Como rodar localmente
 
-Cada registro contém:
+Pré-requisito: Node.js 20 ou superior.
 
-```javascript
-{
-  id: timestamp,
-  usuario: "jhonathan",
-  nome: "Jhonathan Henrique",
-  timestamp: "2024-01-15T14:30:00.000Z",
-  tipo: "normal" | "manual" | "anexo",
-  status: "valido" | "pendente" | "editado",
-  gps: {
-    latitude: -26.3044,
-    longitude: -48.8464,
-    precisao: 15.5,
-    velocidade: 0
-  },
-  dadosTecnicos: {
-    userAgent: "...",
-    plataforma: "Win32",
-    navegador: "Netscape",
-    dispositivoInfo: { marca, modelo, tipo },
-    tela: { largura, altura, touchScreen },
-    bateria: { nivel, carregando },
-    rede: { ip, provedor, cidade, estado }
-  }
-}
+```bash
+git clone https://github.com/JhonathannHenrique/sistema-ponto.git
+cd sistema-ponto
+npm install
+npm run dev       # http://localhost:5173
 ```
 
-## 🎨 Design System
+Outros comandos: `npm run build`, `npm run preview` e `npm run lint`.
 
-### Paleta de Cores
-- **Primário:** Purple (`#9333ea`)
-- **Secundário:** Pink (`#ec4899`)
-- **Sucesso:** Green (`#10b981`)
-- **Aviso:** Orange (`#f59e0b`)
-- **Erro:** Red (`#ef4444`)
+Os usuários de teste (um administrador e colaboradores) estão definidos em `src/pages/Login.jsx`.
 
-### Componentes
-- **Modal**: Componente reutilizável com backdrop blur
-- **Toast**: Notificações animadas com ícones
-- **Cards KPI**: Métricas com ícones e hover effects
-- **Tabela**: Design moderno com hover states
+O navegador pede permissão de localização na primeira batida. Fora do `localhost`, a Geolocation API só funciona em HTTPS.
 
-## 🔒 Segurança e Privacidade
+## Estrutura de pastas
 
-- ⚠️ **Aviso**: Este é um projeto de demonstração
-- Credenciais hardcoded apenas para fins educacionais
-- Para produção, implementar:
-  - Autenticação JWT/OAuth
-  - Backend com banco de dados
-  - Criptografia de dados sensíveis
-  - Rate limiting
-  - Validação server-side
+```
+src/
+├── App.jsx              # carrega e salva os registros e escolhe o painel pelo perfil
+├── pages/
+│   ├── Login.jsx        # tela de acesso
+│   ├── Colaborador.jsx  # bater ponto, justificar, anexar e histórico
+│   └── Admin.jsx        # indicadores, tabela, detalhes, edição e relatório
+├── components/
+│   └── Shared.jsx       # modal reutilizável e ícone de anexo
+└── utils/
+    └── pontoUtils.js    # coleta de dados do dispositivo, formatação e base64
+```
 
-## 🌐 Compatibilidade
+## Limitações e próximos passos
 
-- ✅ Chrome 90+
-- ✅ Firefox 88+
-- ✅ Safari 14+
-- ✅ Edge 90+
-- ⚠️ Requer HTTPS para GPS em produção
+Por ser um protótipo, para uso real seria preciso:
 
-## 📱 Responsividade
+- Back-end com banco de dados no lugar do `localStorage`.
+- Autenticação de verdade (senhas com hash, JWT ou OAuth) em vez de usuários fixos no código.
+- Validação dos registros no servidor.
+- Política de privacidade e consentimento para a coleta de localização e dados do aparelho (LGPD).
 
-- Design mobile-first
-- Breakpoints otimizados
-- Interface adaptável de 320px a 4K
+## Autor
+
+**Jhonathan Henrique** · [jhonathanhenrique.com.br](https://jhonathanhenrique.com.br) · [LinkedIn](https://www.linkedin.com/in/jhonathannhenrique/)
