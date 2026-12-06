@@ -45,8 +45,8 @@ A proposta é registrar o ponto pelo navegador e guardar, junto com o horário, 
 Pré-requisito: Node.js 20 ou superior.
 
 ```bash
-git clone https://github.com/JhonathannHenrique/sistema-ponto.git
-cd sistema-ponto
+git clone https://github.com/JhonathannHenrique/SistemaPonto.git
+cd SistemaPonto
 npm install
 npm run dev       # http://localhost:5173
 ```
