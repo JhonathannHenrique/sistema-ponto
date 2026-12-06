@@ -53,9 +53,17 @@ npm run dev       # http://localhost:5173
 
 Outros comandos: `npm run build`, `npm run preview` e `npm run lint`.
 
-Os usuários de teste (um administrador e colaboradores) estão definidos em `src/pages/Login.jsx`.
-
 O navegador pede permissão de localização na primeira batida. Fora do `localhost`, a Geolocation API só funciona em HTTPS.
+
+## Acesso de teste
+
+Usuários fictícios, criados só para testar o protótipo (definidos em `src/pages/Login.jsx`):
+
+| Perfil | Usuário | Senha |
+| --- | --- | --- |
+| Administrador | `admin` | `admin123` |
+| Colaborador | `jhonathan` | `jhonathan123` |
+| Colaborador | `laura` | `laura123` |
 
 ## Estrutura de pastas
 
